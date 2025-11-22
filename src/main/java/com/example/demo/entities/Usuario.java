@@ -1,14 +1,121 @@
 package com.example.demo.entities;
 
+import jakarta.persistence.*;
 import java.time.Instant;
 
+@Entity
 public class Usuario {
+    @Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
+
+    @Column(length = 200)
     private String nome;
-    private Long cpf;
+
+    @Column(length = 14, unique = true)
+    private String cpf;
+
+    @Column(length = 300)
     private String endereco;
-    private Long telefone;
+
+    @Column(length = 20)
+    private String telefone;
+
+    @Column(length = 100, unique = true)
     private String email;
+
     private Instant dataCadastro;
-    private Long emprestimosAtivos;
+
+    private Integer emprestimosAtivos;
+
+    @Column(length = 255)
+    private String senha;
+
+    // Construtores
+    public Usuario() {
+    }
+
+    public Usuario(String nome, String cpf, String endereco, String telefone, String email, Instant dataCadastro, Integer emprestimosAtivos, String senha) {
+        this.nome = nome;
+        this.cpf = cpf;
+        this.endereco = endereco;
+        this.telefone = telefone;
+        this.email = email;
+        this.dataCadastro = dataCadastro;
+        this.emprestimosAtivos = emprestimosAtivos;
+        this.senha = senha;
+    }
+
+    // Getters e Setters
+    public Long getId() {
+        return id;
+    }
+
+    public void setId(Long id) {
+        this.id = id;
+    }
+
+    public String getNome() {
+        return nome;
+    }
+
+    public void setNome(String nome) {
+        this.nome = nome;
+    }
+
+    public String getCpf() {
+        return cpf;
+    }
+
+    public void setCpf(String cpf) {
+        this.cpf = cpf;
+    }
+
+    public String getEndereco() {
+        return endereco;
+    }
+
+    public void setEndereco(String endereco) {
+        this.endereco = endereco;
+    }
+
+    public String getTelefone() {
+        return telefone;
+    }
+
+    public void setTelefone(String telefone) {
+        this.telefone = telefone;
+    }
+
+    public String getEmail() {
+        return email;
+    }
+
+    public void setEmail(String email) {
+        this.email = email;
+    }
+
+    public Instant getDataCadastro() {
+        return dataCadastro;
+    }
+
+    public void setDataCadastro(Instant dataCadastro) {
+        this.dataCadastro = dataCadastro;
+    }
+
+    public Integer getEmprestimosAtivos() {
+        return emprestimosAtivos;
+    }
+
+    public void setEmprestimosAtivos(Integer emprestimosAtivos) {
+        this.emprestimosAtivos = emprestimosAtivos;
+    }
+
+    public String getSenha() {
+        return senha;
+    }
+
+    public void setSenha(String senha) {
+        this.senha = senha;
+    }
 }
